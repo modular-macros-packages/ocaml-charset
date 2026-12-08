@@ -47,6 +47,8 @@ struct
   let[@ocaml.warning "-32"] to_list = C.elements
   (* inefficient version for pre-5.5 compatibility *)
   let[@ocaml.warning "-32"] is_singleton s = C.cardinal s = 1
+    let[@ocaml.warning "-32"] singleton_to_elt s =
+    if C.cardinal s = 1 then C.min_elt_opt s else None
   include C
 end
 
@@ -389,6 +391,15 @@ let min_elt_opt_tests _ =
   end
 
 
+let singleton_to_elt_tests _ =
+    begin
+  for_all_charsets @@ fun c1s c2s ->
+  assert_equal
+    (C1.singleton_to_elt c1s)
+    (C2.singleton_to_elt c2s)
+  end
+
+
 let max_elt_tests _ =
   (* val max_elt : t -> elt *)
   begin
@@ -599,6 +610,7 @@ let suite = "Set tests" >::: [
       "elements"       >:: elements_tests;
       "min_elt"        >:: min_elt_tests;
       "min_elt_opt"    >:: min_elt_opt_tests;
+      "singleton_to_elt" >:: singleton_to_elt_tests;
       "max_elt"        >:: max_elt_tests;
       "max_elt_opt"    >:: max_elt_opt_tests;
       "choose"         >:: choose_tests;

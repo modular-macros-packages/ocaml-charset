@@ -421,6 +421,9 @@ let min_elt_opt s =
 let choose = min_elt
 let choose_opt = min_elt_opt
 
+let singleton_to_elt s =
+  if is_singleton s then min_elt_opt s else None
+
 let max_elt s =
   match last s with
   | -1 -> raise Not_found
